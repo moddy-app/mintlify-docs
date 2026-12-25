@@ -8,7 +8,7 @@ icon: "lock"
 This Privacy Policy describes Moddy's practices regarding the collection, use, storage, and protection of personal data, in compliance with the General Data Protection Regulation (GDPR) and applicable data protection laws.
 
 <Info>
-  **Last updated: September 26, 2026.**
+  **Last updated: December 25, 2026.**
 </Info>
 
 ## Data Controller
@@ -28,7 +28,11 @@ When using our services, we automatically collect:
 - **API call telemetry**: for features that call an external AI provider, we log the provider, model, token counts, cost, and the associated server and user ID
 
 <Note>
-  Moddy itself never collects your email address. The only flow involving an email is the [AltGuard verification](/modules/altguard-data), where your Discord email address is transmitted **to the external verification service** — never to the bot — and only after you explicitly consent.
+  Using the bot's commands never gives Moddy your email address. It is processed in three cases only:
+
+  - **you sign in to the dashboard**: Discord passes it to us, and it stays in your session;
+  - **you subscribe to Moddy Premium**: it is linked to your billing account;
+  - **you pass an [AltGuard verification](/modules/altguard-data)**: it goes to the verification service, never to the bot, and only after you explicitly consent.
 </Note>
 
 ### Data collected when you use a feature
@@ -45,6 +49,27 @@ Some features store data only when you actively use them:
 | **Sanction appeals** | The appeal reason you write, its route and status | — |
 | **Social notification subscriptions** | Followed accounts, custom message templates, the ID of who added them | — |
 | **AltGuard verification records** | The verdict, score, and reasons returned by the verification service, plus your gate status in that server. The account that invited you is passed by the bot to the verification service, which keeps it for 30 days after you leave the server | — |
+
+| **Levels and economy** | Experience points, balance, purchases, and who invited whom, per server | — |
+| **Tickets** | The archived conversation, for as long as the server chooses to keep it, and your rating | — |
+| **Brocoli assistant** | Your messages and its answers | — |
+| **Lineup** | Your profile, experiences, and posts | — |
+| **Dashboard** | Your session: Discord profile, email address, list of servers, and linked roles | — |
+| **Support requests** | Your request and the exchange that follows | — |
+| **Messages from Moddy** | A copy of the direct messages Moddy sends you | — |
+
+### Encrypted message history for server logs
+
+When a server turns on the logs for deleted or edited messages, Moddy keeps an **encrypted copy** of the messages posted in the channels concerned, from the moment they are sent.
+
+- **What is kept**: the text, its edited versions, the author's ID and username, the channel, the names of stickers, and the name, size, and type of attachments. The files themselves are never copied.
+- **Why**: to show that server's moderators what a deleted or edited message said. A copy is only decrypted at that moment, one message at a time.
+- **How long**: **30 days**. The decryption keys are then destroyed, and the copy can no longer be read by anyone, Moddy included.
+- **Where**: the encrypted copies are stored on Discord, in a private server owned by Moddy. The keys are in our own database.
+- **Legal basis**: our legitimate interest, and that of the servers, in moderation and security (Article 6.1.f GDPR).
+- **Your choices**: delete your history at any time with `/privacy`, on every server at once. To object to any future copy, contact our [support](https://moddy.app/support).
+
+Direct messages are never concerned. Once a message appears in a server's log channel, that server decides how long to keep it.
 
 ### Data collected by automated moderation
 
@@ -144,10 +169,11 @@ Content labeled by the Moddy team — image fingerprints, reference texts, the b
 
 ## Data Retention Period
 
-**Collected personal data is retained indefinitely** until either manual deletion performed by our technical team, or an explicit deletion request from you as part of exercising your right to erasure.
+**Collected personal data is retained indefinitely** until either manual deletion performed by our technical team, or a deletion by you with the `/privacy` command, or a request from you as part of exercising your right to erasure. Some data is kept despite an erasure request: see [Your rights](#your-rights-gdpr).
 
 The following are exceptions with a **shorter, automatic** retention:
 
+- **Encrypted message history** for server logs — 30 days
 - **Leaked token records** — the encrypted token is purged after 24 hours, or immediately once invalidated
 - **Server precedents** used by automatic moderation — capped at 500 entries per server, oldest evicted first
 - **AltGuard verification data** — held by the external verification service on its own schedule, detailed in the [AltGuard data notice](/modules/altguard-data) (90 days to 18 months depending on the signal, 30 days after leaving the server for the inviting account, 3 years for the proof of consent)
@@ -193,7 +219,7 @@ Moddy **never** collects:
 - Web browsing history
 - Address books or personal contacts
 - Biometric data
-- The content of your private messages, except where you explicitly save a message yourself
+- The content of the private messages you exchange with other people, except where you explicitly save a message yourself
 
 <Warning>
   **One exception on IP addresses.** Moddy the bot does not collect or store IP addresses. However, if a server you join uses **AltGuard**, the external verification service processes your IP address as part of the check (including the public address revealed by WebRTC when you connect through a VPN) — never in clear text, only as a non-reversible fingerprint, and only after you explicitly consent on the verification screen. The bot never receives it. See the [AltGuard data notice](/modules/altguard-data) for the full detail.
@@ -219,6 +245,24 @@ In accordance with the GDPR, you have the following rights regarding your person
 - **Right to object**: object to the processing of your data for reasons relating to your particular situation
 - **Right to withdraw consent**: where processing is based on your consent
 - **Right to lodge a complaint**: file a complaint with the competent supervisory authority (CNIL in France)
+
+### Exercise your rights with `/privacy`
+
+The `/privacy` command, available anywhere on Discord, lets you do it yourself, at once:
+
+- **Download**: a file with the data held by the bot, AltGuard, and the dashboard.
+- **Delete**: everything, or only the categories you choose. You then receive by direct message a certificate stating what was deleted and what is kept, with a copy of the deleted data.
+
+Deleting your AltGuard data means passing the verification again on every server where you had passed it.
+
+**What is kept after a deletion**, and why:
+
+- **Sanctions, their evidence and appeals**, and the data used for moderation and security: legitimate interest in protecting servers (Article 6.1.f GDPR) and defence of legal claims (Article 17.3.e GDPR)
+- **Tickets, saved roles, and orders in progress**: they are needed by the server concerned
+- **Subscription, payments, and invoices**: legal obligation (Article 6.1.c GDPR)
+- **The proof of your AltGuard consent** (3 years) and **the record of your request**: we must be able to demonstrate compliance (Article 5.2 GDPR)
+
+For any other request, or if you can't use the command, contact our [support](https://moddy.app/support) or [hello@moddy.app](mailto:hello@moddy.app). A member of the Moddy team can run the same download or deletion for you, after checking that the account is yours.
 
 We commit to responding to any request within a maximum period of **one month** from its receipt. This period may be extended by two additional months for a complex request, in which case you will be informed of the extension.
 
@@ -267,4 +311,4 @@ For any question or request regarding your personal data or this Privacy Policy 
   By using Moddy services (Discord bot, website, and associated services), you acknowledge that you have read, understood, and accepted the terms of this Privacy Policy.
 </Note>
 
-**Effective date: December 29, 2025. Last revised: September 26, 2026.**
+**Effective date: December 29, 2025. Last revised: December 25, 2026.**

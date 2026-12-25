@@ -8,7 +8,7 @@ icon: "lock"
 La présente Politique de confidentialité décrit les pratiques de Moddy concernant la collecte, l'utilisation, le stockage et la protection des données personnelles, conformément au Règlement général sur la protection des données (RGPD) et aux lois applicables en matière de protection des données.
 
 <Info>
-  **Dernière mise à jour : 26 septembre 2026.**
+  **Dernière mise à jour : 25 décembre 2026.**
 </Info>
 
 ## Responsable du traitement
@@ -28,7 +28,11 @@ Lors de l'utilisation de nos services, nous collectons automatiquement :
 - **Télémétrie des appels d'API** : pour les fonctionnalités qui font appel à un fournisseur d'IA externe, nous enregistrons le fournisseur, le modèle, le nombre de tokens, le coût, ainsi que l'ID du serveur et de l'utilisateur associés
 
 <Note>
-  Moddy lui-même ne collecte jamais votre adresse e-mail. Le seul flux impliquant un e-mail est la [vérification AltGuard](/modules/altguard-data), où votre adresse e-mail Discord est transmise **au service de vérification externe** — jamais au bot — et uniquement après que vous ayez explicitement consenti.
+  Utiliser les commandes du bot ne donne jamais votre adresse e-mail à Moddy. Elle est traitée dans trois cas seulement :
+
+  - **vous vous connectez au dashboard** : Discord nous la transmet, et elle reste dans votre session ;
+  - **vous vous abonnez à Moddy Premium** : elle est liée à votre compte de facturation ;
+  - **vous passez une [vérification AltGuard](/modules/altguard-data)** : elle est transmise au service de vérification, jamais au bot, et uniquement après votre consentement explicite.
 </Note>
 
 ### Données collectées lorsque vous utilisez une fonctionnalité
@@ -46,6 +50,27 @@ Certaines fonctionnalités stockent des données uniquement lorsque vous les uti
 | **Abonnements aux notifications sociales** | Comptes suivis, modèles de messages personnalisés, ID de celui qui les a ajoutés | — |
 | **Enregistrements de vérification AltGuard** | Le verdict, le score et les motifs renvoyés par le service de vérification, plus votre statut de barrière sur ce serveur. Le compte qui vous a invité est transmis par le bot au service de vérification, qui le conserve 30 jours après votre départ du serveur | — |
 
+| **Niveaux et économie** | Points d'expérience, solde, achats, et qui a invité qui, par serveur | — |
+| **Tickets** | La conversation archivée, pendant la durée choisie par le serveur, et votre avis | — |
+| **Assistant Brocoli** | Vos messages et ses réponses | — |
+| **Lineup** | Votre profil, vos expériences et vos annonces | — |
+| **Dashboard** | Votre session : profil Discord, adresse e-mail, liste de vos serveurs, et rôles liés | — |
+| **Demandes au support** | Votre demande et l'échange qui suit | — |
+| **Messages de Moddy** | Une copie des messages privés que Moddy vous envoie | — |
+
+### Historique chiffré des messages pour les logs de serveur
+
+Lorsqu'un serveur active les logs de messages supprimés ou modifiés, Moddy conserve une **copie chiffrée** des messages publiés dans les salons concernés, dès leur envoi.
+
+- **Ce qui est conservé** : le texte, ses versions modifiées, l'ID et le nom d'utilisateur de l'auteur, le salon, le nom des stickers, ainsi que le nom, la taille et le type des pièces jointes. Les fichiers eux-mêmes ne sont jamais copiés.
+- **Pourquoi** : montrer aux modérateurs de ce serveur ce que disait un message supprimé ou modifié. Une copie n'est déchiffrée qu'à ce moment-là, message par message.
+- **Combien de temps** : **30 jours**. Les clés de déchiffrement sont ensuite détruites, et la copie ne peut plus être lue par personne, Moddy compris.
+- **Où** : les copies chiffrées sont stockées sur Discord, dans un serveur privé appartenant à Moddy. Les clés sont dans notre propre base de données.
+- **Base légale** : notre intérêt légitime, et celui des serveurs, à la modération et à la sécurité (Article 6.1.f RGPD).
+- **Vos choix** : supprimez votre historique à tout moment avec `/privacy`, sur tous les serveurs à la fois. Pour vous opposer à toute copie future, contactez notre [support](https://moddy.app/support).
+
+Les messages privés ne sont jamais concernés. Une fois qu'un message apparaît dans le salon de logs d'un serveur, c'est ce serveur qui décide de sa durée de conservation.
+
 ### Données collectées par la modération automatisée
 
 <Warning>
@@ -55,11 +80,16 @@ Certaines fonctionnalités stockent des données uniquement lorsque vous les uti
 Lorsque la modération automatique par IA est activée sur un serveur :
 
 - **Le contenu des messages est analysé.** Le texte que l'entonnoir de détection escalade est envoyé à OpenAI pour embedding et classification.
-- **Les messages sanctionnés sont stockés comme preuves** sur le cas de modération résultant, avec un instantané du contexte du salon environnant (jusqu'à 15 messages, qui peuvent inclure des messages d'autres membres), le nom de l'auteur, et un lien de saut.
-- **Un corpus d'évaluation de qualité** peut conserver le contenu du message, son contexte et le verdict, afin que la précision de détection puisse être mesurée et améliorée.
+- **Les images sont analysées**, lorsqu'un serveur active cette option, dans les salons qui ne sont pas exemptés et ne sont pas soumis à une limite d'âge. Une empreinte perceptuelle (hash) de l'image est d'abord calculée ; selon le cas, le texte de l'image est ensuite extrait (OCR) pour rechercher une arnaque, ou l'image est analysée pour détecter un contenu explicite. Ceci est distinct de la commande `/ocr` et du menu contextuel **Transcrire**, qui n'extraient le texte d'une image que lorsque vous les utilisez vous-même.
+- **Les messages et images sanctionnés sont stockés comme preuves** sur le cas de modération résultant, avec un instantané du contexte du salon environnant (jusqu'à 15 messages, qui peuvent inclure des messages d'autres membres), le nom de l'auteur, et un lien de saut.
+- **Un corpus d'évaluation de qualité** peut conserver le contenu du message ou de l'image, son contexte et le verdict, afin que la précision de détection puisse être mesurée et améliorée.
 - **Les précédents de serveur** conservent une copie normalisée du texte du message modéré et son embedding, par serveur, afin que les décisions futures restent cohérentes avec la manière dont vos modérateurs jugent réellement. Ce stockage est plafonné à 500 entrées par serveur, les plus anciennes étant évincées.
 
 Séparément, la **détection de fuite de tokens Discord** scanne les messages à la recherche de tokens Discord divulgués. Lorsqu'un est trouvé, le token est stocké chiffré (AES-256-GCM) avec une copie masquée du message et les noms de l'auteur, du serveur et du salon, afin que le propriétaire puisse être alerté et le token invalidé.
+
+### Revue humaine par l'équipe Moddy
+
+Les messages et images sanctionnés ou incertains peuvent être examinés par l'équipe Moddy. Cette revue a deux finalités : améliorer la précision de la modération automatique, et corriger les erreurs — lorsque l'équipe constate qu'une sanction automatique était injustifiée, celle-ci est levée, avec le même effet qu'un appel accepté. Seule l'équipe Moddy a accès au contenu ainsi examiné, et uniquement à cette fin. Les images concernées ne sont pas stockées séparément de cette revue : elles n'existent que comme pièce jointe de la carte Discord interne utilisée pour celle-ci.
 
 ### Mise en avant des serveurs sur notre site
 
@@ -139,10 +169,11 @@ Le contenu étiqueté par l'équipe Moddy — empreintes d'images, textes de ré
 
 ## Durée de conservation des données
 
-**Les données personnelles collectées sont conservées indéfiniment** jusqu'à ce que soit une suppression manuelle effectuée par notre équipe technique, soit une demande explicite de suppression de votre part dans le cadre de l'exercice de votre droit à l'effacement.
+**Les données personnelles collectées sont conservées indéfiniment** jusqu'à ce que soit une suppression manuelle effectuée par notre équipe technique, soit une suppression par vos soins avec la commande `/privacy`, soit une demande de votre part dans le cadre de l'exercice de votre droit à l'effacement. Certaines données sont conservées malgré une demande d'effacement : voir [Vos droits](#vos-droits-rgpd).
 
 Voici les exceptions avec une conservation **plus courte et automatique** :
 
+- **Historique chiffré des messages** pour les logs de serveur — 30 jours
 - **Enregistrements de tokens divulgués** — le token chiffré est purgé après 24 heures, ou immédiatement une fois invalidé
 - **Précédents de serveur** utilisés par la modération automatique — plafonnés à 500 entrées par serveur, les plus anciennes évincées en premier
 - **Données de vérification AltGuard** — conservées par le service de vérification externe selon son propre calendrier, détaillé dans la [notice de données AltGuard](/modules/altguard-data) (90 jours à 18 mois selon le signal, 30 jours après le départ du serveur pour le compte invitant, 3 ans pour la preuve de consentement)
@@ -188,7 +219,7 @@ Moddy ne collecte **jamais** :
 - L'historique de navigation web
 - Les carnets d'adresses ou contacts personnels
 - Les données biométriques
-- Le contenu de vos messages privés, sauf lorsque vous enregistrez explicitement un message vous-même
+- Le contenu des messages privés que vous échangez avec d'autres personnes, sauf lorsque vous enregistrez explicitement un message vous-même
 
 <Warning>
   **Une exception concernant les adresses IP.** Le bot Moddy ne collecte ni ne stocke d'adresses IP. Cependant, si un serveur que vous rejoignez utilise **AltGuard**, le service de vérification externe traite votre adresse IP dans le cadre du contrôle (y compris l'adresse publique révélée par WebRTC lorsque vous passez par un VPN) — jamais en clair, uniquement sous forme d'empreinte non réversible, et uniquement après que vous ayez explicitement consenti sur l'écran de vérification. Le bot ne la reçoit jamais. Voir la [notice de données AltGuard](/modules/altguard-data) pour tous les détails.
@@ -214,6 +245,24 @@ Conformément au RGPD, vous disposez des droits suivants concernant vos données
 - **Droit d'opposition** : vous opposer au traitement de vos données pour des raisons tenant à votre situation particulière
 - **Droit de retirer le consentement** : lorsque le traitement est fondé sur votre consentement
 - **Droit d'introduire une réclamation** : déposer une réclamation auprès de l'autorité de contrôle compétente (CNIL en France)
+
+### Exercer vos droits avec `/privacy`
+
+La commande `/privacy`, disponible partout sur Discord, vous permet de le faire vous-même, immédiatement :
+
+- **Télécharger** : un fichier contenant les données détenues par le bot, AltGuard et le dashboard.
+- **Supprimer** : tout, ou seulement les catégories que vous choisissez. Vous recevez ensuite en message privé une attestation indiquant ce qui a été supprimé et ce qui est conservé, avec une copie des données supprimées.
+
+Supprimer vos données AltGuard vous oblige à refaire la vérification sur chaque serveur où vous l'aviez passée.
+
+**Ce qui est conservé après une suppression**, et pourquoi :
+
+- **Les sanctions, leurs preuves et leurs appels**, et les données servant à la modération et à la sécurité : intérêt légitime à protéger les serveurs (Article 6.1.f RGPD) et défense de droits en justice (Article 17.3.e RGPD)
+- **Les tickets, les rôles enregistrés et les commandes en cours** : ils sont nécessaires au serveur concerné
+- **L'abonnement, les paiements et les factures** : obligation légale (Article 6.1.c RGPD)
+- **La preuve de votre consentement à AltGuard** (3 ans) et **la trace de votre demande** : nous devons pouvoir démontrer notre conformité (Article 5.2 RGPD)
+
+Pour toute autre demande, ou si vous ne pouvez pas utiliser la commande, contactez notre [support](https://moddy.app/support) ou [hello@moddy.app](mailto:hello@moddy.app). Un membre de l'équipe Moddy peut effectuer le même téléchargement ou la même suppression pour vous, après avoir vérifié que le compte est bien le vôtre.
 
 Nous nous engageons à répondre à toute demande dans un délai maximum d'**un mois** à compter de sa réception. Ce délai peut être prolongé de deux mois supplémentaires pour une demande complexe, auquel cas vous serez informé de la prolongation.
 
@@ -262,4 +311,4 @@ Pour toute question ou demande concernant vos données personnelles ou la prése
   En utilisant les services Moddy (bot Discord, site web et services associés), vous reconnaissez avoir lu, compris et accepté les termes de la présente Politique de confidentialité.
 </Note>
 
-**Date d'entrée en vigueur : 29 décembre 2025. Dernière révision : 26 septembre 2026.**
+**Date d'entrée en vigueur : 29 décembre 2025. Dernière révision : 25 décembre 2026.**

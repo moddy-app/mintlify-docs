@@ -8,7 +8,7 @@ icon: "lock"
 Esta Política de privacidad describe las prácticas de Moddy respecto a la recopilación, uso, almacenamiento y protección de datos personales, en cumplimiento del Reglamento General de Protección de Datos (RGPD) y las leyes de protección de datos aplicables.
 
 <Info>
-  **Última actualización: 26 de septiembre de 2026.**
+  **Última actualización: 25 de diciembre de 2026.**
 </Info>
 
 ## Responsable del tratamiento
@@ -28,7 +28,11 @@ Al utilizar nuestros servicios, recopilamos automáticamente:
 - **Telemetría de llamadas a la API**: para las funciones que llaman a un proveedor externo de IA, registramos el proveedor, el modelo, el número de tokens, el coste, y el ID de servidor y de usuario asociados
 
 <Note>
-  Moddy nunca recopila por sí mismo tu dirección de correo electrónico. El único flujo que involucra un correo electrónico es la [verificación de AltGuard](/modules/altguard-data), donde tu dirección de correo electrónico de Discord se transmite **al servicio de verificación externo** — nunca al bot — y solo después de que consientas explícitamente.
+  Usar los comandos del bot nunca da a Moddy tu dirección de correo electrónico. Solo se trata en tres casos:
+
+  - **inicias sesión en el dashboard**: Discord nos la transmite y permanece en tu sesión;
+  - **te suscribes a Moddy Premium**: se vincula a tu cuenta de facturación;
+  - **pasas una [verificación de AltGuard](/modules/altguard-data)**: se transmite al servicio de verificación, nunca al bot, y solo después de que consientas explícitamente.
 </Note>
 
 ### Datos recopilados cuando utilizas una función
@@ -45,6 +49,27 @@ Algunas funciones almacenan datos únicamente cuando las utilizas activamente:
 | **Apelaciones de sanciones** | El motivo de apelación que escribes, su ruta y estado | — |
 | **Suscripciones a notificaciones sociales** | Cuentas seguidas, plantillas de mensaje personalizadas, el ID de quien las añadió | — |
 | **Registros de verificación de AltGuard** | El veredicto, la puntuación y los motivos devueltos por el servicio de verificación, además de tu estado en la puerta en ese servidor. La cuenta que te invitó la transmite el bot al servicio de verificación, que la conserva 30 días tras tu salida del servidor | — |
+
+| **Niveles y economía** | Puntos de experiencia, saldo, compras y quién invitó a quién, por servidor | — |
+| **Tickets** | La conversación archivada, durante el tiempo que elija el servidor, y tu valoración | — |
+| **Asistente Brocoli** | Tus mensajes y sus respuestas | — |
+| **Lineup** | Tu perfil, tus experiencias y tus anuncios | — |
+| **Dashboard** | Tu sesión: perfil de Discord, correo electrónico, lista de servidores y roles vinculados | — |
+| **Solicitudes de soporte** | Tu solicitud y la conversación posterior | — |
+| **Mensajes de Moddy** | Una copia de los mensajes privados que Moddy te envía | — |
+
+### Historial cifrado de mensajes para los registros del servidor
+
+Cuando un servidor activa los registros de mensajes eliminados o editados, Moddy conserva una **copia cifrada** de los mensajes publicados en los canales afectados, desde el momento en que se envían.
+
+- **Qué se conserva**: el texto, sus versiones editadas, el ID y el nombre de usuario del autor, el canal, los nombres de los stickers y el nombre, el tamaño y el tipo de los archivos adjuntos. Los archivos en sí nunca se copian.
+- **Por qué**: mostrar a los moderadores de ese servidor qué decía un mensaje eliminado o editado. Una copia solo se descifra en ese momento, mensaje por mensaje.
+- **Durante cuánto tiempo**: **30 días**. Después se destruyen las claves de descifrado y nadie puede leer la copia, tampoco Moddy.
+- **Dónde**: las copias cifradas se almacenan en Discord, en un servidor privado propiedad de Moddy. Las claves están en nuestra propia base de datos.
+- **Base legal**: nuestro interés legítimo, y el de los servidores, en la moderación y la seguridad (artículo 6.1.f del RGPD).
+- **Tus opciones**: elimina tu historial en cualquier momento con `/privacy`, en todos los servidores a la vez. Para oponerte a cualquier copia futura, contacta con nuestro [soporte](https://moddy.app/support).
+
+Los mensajes privados nunca se ven afectados. Cuando un mensaje aparece en el canal de registros de un servidor, es ese servidor quien decide cuánto tiempo conservarlo.
 
 ### Datos recopilados por la moderación automática
 
@@ -144,10 +169,11 @@ El contenido etiquetado por el equipo de Moddy — huellas de imágenes, textos 
 
 ## Período de conservación de datos
 
-**Los datos personales recopilados se conservan indefinidamente** hasta la eliminación manual por parte de nuestro equipo técnico, o una solicitud explícita de eliminación por tu parte en el marco del ejercicio de tu derecho al olvido.
+**Los datos personales recopilados se conservan indefinidamente** hasta la eliminación manual por parte de nuestro equipo técnico, una eliminación por tu parte con el comando `/privacy`, o una solicitud tuya en el marco del ejercicio de tu derecho al olvido. Algunos datos se conservan a pesar de una solicitud de supresión: consulta [Tus derechos](#tus-derechos-rgpd).
 
 Las siguientes son excepciones con una retención **más corta y automática**:
 
+- **Historial cifrado de mensajes** para los registros del servidor — 30 días
 - **Registros de tokens filtrados** — el token cifrado se purga tras 24 horas, o de inmediato una vez invalidado
 - **Precedentes del servidor** utilizados por la moderación automática — limitados a 500 entradas por servidor, siendo las más antiguas las primeras en eliminarse
 - **Datos de verificación de AltGuard** — conservados por el servicio de verificación externo según su propio calendario, detallado en el [aviso de datos de AltGuard](/modules/altguard-data) (de 90 días a 18 meses según la señal, 30 días tras salir del servidor para la cuenta invitante, 3 años para la prueba de consentimiento)
@@ -193,7 +219,7 @@ Moddy **nunca** recopila:
 - Historial de navegación web
 - Libretas de direcciones o contactos personales
 - Datos biométricos
-- El contenido de tus mensajes privados, salvo cuando guardas explícitamente un mensaje tú mismo
+- El contenido de los mensajes privados que intercambias con otras personas, salvo cuando guardas explícitamente un mensaje tú mismo
 
 <Warning>
   **Una excepción respecto a las direcciones IP.** El bot Moddy no recopila ni almacena direcciones IP. Sin embargo, si un servidor al que te unes utiliza **AltGuard**, el servicio de verificación externo procesa tu dirección IP como parte de la comprobación (incluida la dirección pública revelada por WebRTC cuando te conectas mediante una VPN) — nunca en texto claro, solo como una huella no reversible, y solo después de que consientas explícitamente en la pantalla de verificación. El bot nunca la recibe. Consulta el [aviso de datos de AltGuard](/modules/altguard-data) para todos los detalles.
@@ -219,6 +245,24 @@ De acuerdo con el RGPD, tienes los siguientes derechos respecto a tus datos pers
 - **Derecho de oposición**: oponerte al tratamiento de tus datos por motivos relacionados con tu situación particular
 - **Derecho a retirar el consentimiento**: cuando el tratamiento se base en tu consentimiento
 - **Derecho a presentar una reclamación**: presentar una reclamación ante la autoridad supervisora competente (CNIL en Francia)
+
+### Ejerce tus derechos con `/privacy`
+
+El comando `/privacy`, disponible en cualquier lugar de Discord, te permite hacerlo tú mismo, al instante:
+
+- **Descargar**: un archivo con los datos que tienen el bot, AltGuard y el dashboard.
+- **Eliminar**: todo, o solo las categorías que elijas. Después recibes por mensaje privado un certificado que indica qué se ha eliminado y qué se conserva, con una copia de los datos eliminados.
+
+Eliminar tus datos de AltGuard te obliga a volver a pasar la verificación en cada servidor donde la habías superado.
+
+**Lo que se conserva tras una eliminación**, y por qué:
+
+- **Las sanciones, sus pruebas y sus apelaciones**, y los datos usados para la moderación y la seguridad: interés legítimo en proteger los servidores (artículo 6.1.f del RGPD) y defensa de reclamaciones (artículo 17.3.e del RGPD)
+- **Los tickets, los roles guardados y los pedidos en curso**: son necesarios para el servidor correspondiente
+- **La suscripción, los pagos y las facturas**: obligación legal (artículo 6.1.c del RGPD)
+- **La prueba de tu consentimiento a AltGuard** (3 años) y **el registro de tu solicitud**: debemos poder demostrar el cumplimiento (artículo 5.2 del RGPD)
+
+Para cualquier otra solicitud, o si no puedes usar el comando, contacta con nuestro [soporte](https://moddy.app/support) o con [hello@moddy.app](mailto:hello@moddy.app). Un miembro del equipo de Moddy puede realizar la misma descarga o eliminación por ti, tras comprobar que la cuenta es tuya.
 
 Nos comprometemos a responder a cualquier solicitud en un plazo máximo de **un mes** desde su recepción. Este plazo puede prorrogarse dos meses adicionales para una solicitud compleja, en cuyo caso se te informará de la prórroga.
 
@@ -267,4 +311,4 @@ Para cualquier pregunta o solicitud sobre tus datos personales o esta Política 
   Al utilizar los servicios de Moddy (bot de Discord, sitio web y servicios asociados), reconoces que has leído, entendido y aceptado los términos de esta Política de privacidad.
 </Note>
 
-**Fecha de entrada en vigor: 29 de diciembre de 2025. Última revisión: 26 de septiembre de 2026.**
+**Fecha de entrada en vigor: 29 de diciembre de 2025. Última revisión: 25 de diciembre de 2026.**
